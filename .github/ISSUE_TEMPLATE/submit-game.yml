@@ -1,0 +1,67 @@
+name: Submit a game
+description: Put your browser game demo on GameTapGo
+title: "Game: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sending a game! Every game is played and checked before it goes up. Kids only see games rated for kids.
+  - type: input
+    id: title
+    attributes:
+      label: Game title
+      placeholder: Sky Runner
+    validations:
+      required: true
+  - type: input
+    id: tagline
+    attributes:
+      label: One line about it
+      description: What you do in the game, in one short sentence.
+      placeholder: Jump across floating islands before the storm catches you.
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Who is it for?
+      options:
+        - Everyone
+        - 10+
+        - 13+
+        - 17+ (mature)
+    validations:
+      required: true
+  - type: textarea
+    id: game
+    attributes:
+      label: The game
+      description: Drag your game's .zip here (HTML5 build with index.html at the top, 25 MB at most), OR paste a link where it already plays in a browser.
+    validations:
+      required: true
+  - type: textarea
+    id: cover
+    attributes:
+      label: Cover picture
+      description: Drag a tall picture here (540 x 960, PNG or JPG).
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Made by
+      placeholder: Your name or studio
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: It's my own work, or I have the rights to share it
+          required: true
+        - label: No ads, no tracking, no collecting players' details, no gambling
+          required: true
+        - label: The rating above is honest (blood or shooting people = 17+)
+          required: true

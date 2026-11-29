@@ -67,6 +67,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pbar .ps.saved svg path{fill:var(--pink);stroke:var(--pink)}
 .pstage{position:relative;flex:1;display:flex}
 .player iframe{flex:1;border:0;width:100%;background:#000}
+@media (max-width:440px){.top{gap:6px;padding-left:10px;padding-right:10px}.logo{font-size:16px}.mode{font-size:10px;padding:4px 6px}.tabs button{padding:6px 8px;font-size:13px}}
+#submitBtn{text-decoration:none}
+.steps{margin:14px 0 22px 20px;line-height:1.45;color:var(--dim)} .steps li{margin-bottom:10px} .steps b{color:var(--ink)}
+.steps code{background:#ffffff1a;padding:1px 5px;border-radius:4px}
 .ploading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000 center/cover;transition:opacity .3s}
 .ploading:before{content:"";position:absolute;inset:0;background:#000b;backdrop-filter:blur(8px)}
 .ploading > *{position:relative}
@@ -101,6 +105,7 @@ footer button{text-decoration:underline;color:#8a93a6;font-size:12px}
   <nav class="tabs">
     <button data-tab="feed" class="on">Play</button>
     <button data-tab="mine">My Games</button>
+    <button data-tab="make">Make</button>
   </nav>
 </header>
 
@@ -114,6 +119,19 @@ footer button{text-decoration:underline;color:#8a93a6;font-size:12px}
     <button id="gateBtn">Grown-up? Turn on 17+ games</button>
     <div style="margin-top:8px">No ads. No tracking. Saved games stay on your device.</div>
   </footer>
+</section>
+
+<section class="page" id="make">
+  <h1>Put your game on GameTapGo</h1>
+  <div class="sub">Made a game that runs in a web browser? Send us a demo and players can try it right here.</div>
+  <ol class="steps">
+    <li><b>Build for the web.</b> An HTML5 game: a folder with <code>index.html</code> at the top (Godot, Unity WebGL, Phaser, PICO-8, plain JavaScript...). Zip it up, 25 MB at most. Or send a link to where it already runs (itch.io, your own site).</li>
+    <li><b>Make a cover.</b> A tall picture, 540 x 960 (phone screen shape), no text needed.</li>
+    <li><b>Send it.</b> Tap the button, fill in the form and attach the zip and the cover. You need a free GitHub account.</li>
+    <li><b>We check it.</b> Every game is played and checked before it goes up, and kids only ever see games rated for kids. You'll get an answer on your submission.</li>
+  </ol>
+  <a class="play" id="submitBtn" target="_blank" rel="noopener" href="https://github.com/houawanych-pixel/gametapgo/issues/new?template=submit-game.yml">Send my game</a>
+  <div class="sub" style="margin-top:18px">Rules: your own work (or you have the rights), no ads, no tracking, no collecting players' details, no gambling. Mature games (blood, shooting people) must be rated 17+.</div>
 </section>
 
 <div class="player" id="player" aria-hidden="true">
@@ -143,14 +161,8 @@ footer button{text-decoration:underline;color:#8a93a6;font-size:12px}
 
 <script>
 // Game list. age = minimum age to see it in the feed.
-const GAMES = [
-  {id:"chronicle-clash", title:"Chronicle Clash: Sky Citadel", tag:"Climb, glide and sword-fight across a city in the clouds.",
-   age:10, rating:"10+", img:"img/chronicle-clash.webp", url:"https://houawanych-pixel.github.io/chronicle-clash-mg3d/"},
-  {id:"homelancer", title:"Homelancer", tag:"Fly your ship between stations and planets in a living galaxy.",
-   age:10, rating:"10+", img:"img/homelancer.webp", url:"https://houawanych-pixel.github.io/homelancer-digital/"},
-  {id:"hovagi", title:"Hovagi", tag:"Sneak past guards, stay hidden, and switch to first-person when it gets loud.",
-   age:17, rating:"17+ MATURE", img:"img/hovagi.webp", url:"https://houawanych-pixel.github.io/hovagi-six-stage-demo/"},
-];
+// The games: games.json (new ones land there when a developer's game is approved); this copy is the fallback.
+let GAMES = [{"id": "chronicle-clash", "title": "Chronicle Clash: Sky Citadel", "tag": "Climb, glide and sword-fight across a city in the clouds.", "age": 10, "rating": "10+", "img": "img/chronicle-clash.webp", "url": "https://houawanych-pixel.github.io/chronicle-clash-mg3d/"}, {"id": "homelancer", "title": "Homelancer", "tag": "Fly your ship between stations and planets in a living galaxy.", "age": 10, "rating": "10+", "img": "img/homelancer.webp", "url": "https://houawanych-pixel.github.io/homelancer-digital/"}, {"id": "hovagi", "title": "Hovagi", "tag": "Sneak past guards, stay hidden, and switch to first-person when it gets loud.", "age": 17, "rating": "17+ MATURE", "img": "img/hovagi.webp", "url": "https://houawanych-pixel.github.io/hovagi-six-stage-demo/"}];
 
 const store = {
   get(k,d){try{const v=localStorage.getItem("gtg_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -219,6 +231,8 @@ function load(g){
   const old=$("#frame"); if(old) old.remove();
   const f=document.createElement("iframe");
   f.id="frame"; f.allow="autoplay; fullscreen; gamepad; xr-spatial-tracking"; f.allowFullscreen=true;
+  // a developer's game hosted here runs walled off from the site (it can't read GameTapGo's saved settings)
+  if(g.hosted) f.sandbox="allow-scripts allow-pointer-lock allow-popups allow-forms";
   f.addEventListener("load",()=>$("#ploading").classList.add("done"));
   f.src=g.url; $(".pstage").prepend(f);
   paintSave();
@@ -284,6 +298,7 @@ document.addEventListener("click",e=>{
     document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b===t));
     $("#feed").style.display = t.dataset.tab==="feed" ? "" : "none";
     $("#mine").style.display = t.dataset.tab==="mine" ? "block" : "none";
+    $("#make").style.display = t.dataset.tab==="make" ? "block" : "none";
     $("#dots").style.display = t.dataset.tab==="feed" ? "" : "none";
     window.scrollTo(0,0);
   }
@@ -322,6 +337,9 @@ $("#year").addEventListener("keydown",e=>{if(e.key==="Enter")tryUnlock();});
 $("#mode").onclick=()=>$("#gateBtn").click();
 
 all();
+fetch("games.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(list=>{
+  if(Array.isArray(list) && list.length){ GAMES=list; all(); }
+}).catch(()=>{});
 // open a shared link (#game-id): scroll to it
 if(location.hash){ const el=document.querySelector(`.card[data-id="${location.hash.slice(1)}"]`); if(el) el.scrollIntoView(); }
 </script>
