@@ -65,3 +65,7 @@ body:
           required: true
         - label: The rating above is honest (blood or shooting people = 17+)
           required: true
+        - label: No viruses, crypto miners, hidden downloads or links to other sites that do (every game is virus-scanned and played first)
+          required: true
+        - label: No nudity, sexual content or hate (games that break this are removed and the maker is banned)
+          required: true

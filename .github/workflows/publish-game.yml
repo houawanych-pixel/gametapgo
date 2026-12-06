@@ -37,6 +37,21 @@ jobs:
             echo "reason<<EOF" >> "$GITHUB_OUTPUT"; echo "$gid" >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"
             exit 1
           fi
+      - name: Scan for viruses
+        # every file of the game (and its cover) goes through ClamAV before anything is saved; one hit and nothing goes up
+        id: scan
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq clamav > /dev/null
+          sudo systemctl stop clamav-freshclam 2>/dev/null || true
+          sudo freshclam --quiet || true
+          gid="${{ steps.add.outputs.gid }}"
+          paths="img/$gid.webp"
+          [ -d "games/$gid" ] && paths="$paths games/$gid"
+          if ! clamscan -r --infected --no-summary $paths > /tmp/scan.txt; then
+            echo "reason<<EOF" >> "$GITHUB_OUTPUT"; echo "our virus scan flagged a file:" >> "$GITHUB_OUTPUT"; cat /tmp/scan.txt >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"
+            git checkout -- games.json; rm -rf "games/$gid" "img/$gid.webp"
+            exit 1
+          fi
       - name: Save it
         run: |
           git config user.name "GameTapGo publisher"
@@ -57,9 +72,9 @@ jobs:
           gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Your game is live: https://gametapgo.com/#${{ steps.add.outputs.gid }} 🎉"
           gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}
       - name: Say what went wrong
-        if: failure() && steps.add.outputs.reason != ''
+        if: failure() && (steps.add.outputs.reason != '' || steps.scan.outputs.reason != '')
         env:
           GH_TOKEN: ${{ github.token }}
-          REASON: ${{ steps.add.outputs.reason }}
+          REASON: ${{ steps.add.outputs.reason }}${{ steps.scan.outputs.reason }}
         run: |
           gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "We couldn't put this game up yet: $REASON Please fix it and send it again."

@@ -139,6 +139,7 @@ footer button{text-decoration:underline;color:#8a93a6;font-size:12px}
     <button id="close" aria-label="Back to games">✕</button>
     <b id="ptitle"></b>
     <button class="ps" id="psave" aria-label="Save"></button>
+    <a id="preport" target="_blank" rel="noopener" aria-label="Report this game" title="Report this game">⚑</a>
     <a id="pnew" target="_blank" rel="noopener" aria-label="Open full screen">↗</a>
     <button class="next" id="pnext">Next ▶</button>
   </div>
@@ -225,6 +226,7 @@ function paintSave(){ if(!current) return; const on=saved.includes(current.id); 
 function load(g){
   current=g;
   $("#ptitle").textContent=g.title; $("#pnew").href=g.url;
+  $("#preport").href="https://github.com/houawanych-pixel/gametapgo/issues/new?template=report-game.yml&labels=report&title="+encodeURIComponent("Report: "+g.title+" ("+g.id+")");
   const nx=nextGame(g.id); $("#pnext").textContent = nx ? "Next ▶" : "Done ✓";
   const L=$("#ploading"); L.classList.remove("done"); L.style.backgroundImage=`url('${g.img}')`; $("#pload").textContent="Loading "+g.title+"…";
   // a fresh frame each time: reusing one adds steps to the phone's back history
@@ -232,7 +234,7 @@ function load(g){
   const f=document.createElement("iframe");
   f.id="frame"; f.allow="autoplay; fullscreen; gamepad; xr-spatial-tracking"; f.allowFullscreen=true;
   // a developer's game hosted here runs walled off from the site (it can't read GameTapGo's saved settings)
-  if(g.hosted) f.sandbox="allow-scripts allow-pointer-lock allow-popups allow-forms";
+  if(g.hosted) f.sandbox="allow-scripts allow-pointer-lock allow-forms";
   f.addEventListener("load",()=>$("#ploading").classList.add("done"));
   f.src=g.url; $(".pstage").prepend(f);
   paintSave();
