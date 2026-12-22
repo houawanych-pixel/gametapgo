@@ -1,0 +1,26 @@
+name: Report a game
+description: Something wrong with a game on GameTapGo (it's broken, unsafe, stolen, or not right for its rating)
+title: "Report: "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. A game that is reported is checked, and taken down if it breaks the rules.
+  - type: dropdown
+    id: why
+    attributes:
+      label: What's wrong?
+      options:
+        - It looks like a virus, a scam or it tries to download something
+        - Nudity, sexual content or hate
+        - It's not right for its age rating
+        - It's someone else's game or art
+        - It doesn't work
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Tell us more (optional)
