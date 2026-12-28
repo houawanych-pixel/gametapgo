@@ -5,8 +5,9 @@
 const TEST = window.top === window, VER = 'v0.2';                              // guide only for players inside GameTapGo. Set TEST to false for launch, then she's only the guide everywhere
 if (!window.AURORA) return;
 const now = () => window.RAGE || { screen: 'loading', buttons: [] }, tell = q => (window.RAGE_DO = window.RAGE_DO || []).push(q);
-const FACTS = `Rage Impact. A 3D martial arts game where one fighter walks into a base and beats everyone inside. This is Hova's game, part of Hova Matrix, and an early test build with one stage so far.
-Winning. Fight through every area of Blackgate Installation and beat the commander, Drakus. The gates open when an area is clear.
+const FACTS = `Rage Impact. A 3D martial arts game where one fighter walks into a base and beats everyone inside. This is Hova's game, part of Hova Matrix, and an early test build that is still growing.
+Winning. Fight through every area of the stage and beat the boss at the end. The gates open when an area is clear.
+Stages. Stage 1 is Blackgate Installation, a military base, and the boss is Drakus. Stage 2 is Blackline Terminal: a rainy street, a subway station, a fight inside a moving train, the train depot, and then the boss, the Conductor.
 Losing. You go down when your health is empty or the clock hits zero. You can continue a limited number of times, and each one costs some score. After that it's game over.
 The clock. It only runs during a fight. Every enemy you beat adds seconds, tougher enemies add more, and new waves add ten.
 Buttons on a phone. LP is left punch, RP is right punch, LK is left kick, RK is right kick. The stick on the left moves you. Guard, Grab, Duck, Jump and Swap are the smaller buttons.
@@ -23,6 +24,7 @@ Swapping target. Press Swap, or push the stick at another enemy and attack.
 Food and items. Rice balls, noodles and full meals give health back. The charge drink makes your next hit count as a counter. The medal gives score. They disappear after a while. Break crates to find more.
 Fighters. Mambo Knuckles does karate and kung fu and is balanced. Jin Hua does taekwondo: fast kicks and long chains, but the least health. Thunderclap Rhee is a boxer with punch combinations and body shots. Brick Sunday is a slow, huge wrestler with five throws and the most health.
 Enemies. Gate Trainees are the weakest, then Gate Troopers, then the red Gate Experts. Gate Crushers are big and tough. Drakus is the boss, and he gets harder in his second phase.
+Enemies in Stage 2. Line Raiders are the weakest, the reddish Line Enforcers hit harder, Night Duelists in dark armor kick fast, and the Iron Railbreaker is a big machine in the depot. The Conductor wears a long purple coat, kicks fast and can catch your attack and throw you, so mix in grabs and low kicks.
 Difficulty. Easy, Normal or Hard, on the stage screen. It changes how hard enemies hit, their health, and how many attack at once.
 Rank. At the end you get D, C, B, A or S from your score. Throws, big combos and health left over all add up.
 Training. Pick a move and it shows you the buttons, plays it for you, and tells you when you got it right. There are combo lessons too.
