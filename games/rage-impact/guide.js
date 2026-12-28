@@ -14,6 +14,8 @@ Buttons on a keyboard. W A S D moves. U is left punch, I is right punch, J is le
 Buttons on a gamepad. X left punch, Y right punch, A left kick, B right kick. LB ducks, RB jumps, LT guards, RT runs, press the left stick to grab, press the right stick to swap target.
 Moving in a fight. Stick up goes towards the enemy, down goes away, left and right sidestep around their attacks.
 Guard and parry. Hold Guard to block. Press it at the very last moment and you parry, which leaves the enemy open.
+Easy combos. Keep tapping one attack button and the fighter does a whole string by itself: 3, 5 or 10 hits. The right punch button is the 10-hit combo. Hold a direction when you start and you get a different string: towards the enemy, away, or ducking. Duck and hold towards, then punch, starts with the rising uppercut that launches the enemy. If the first hit misses, the string stops. You can turn easy combos off in Options.
+Grab with two buttons. Left punch and left kick together is a throw, right punch and right kick together is the other throw. The Grab button does the first one.
 Throws. Get close and press Grab. A blocking enemy can still be thrown. Throwing one enemy into the others knocks them over too.
 Juggles. Some moves launch the enemy into the air. Keep hitting them before they land. The combo lessons in Training show you how.
 Counters. Hit an enemy while they're attacking and it's a counter: it does more damage.
@@ -52,7 +54,7 @@ function step() {
       if (g.clock < 0) return S(g.area ? 'on' : 'walk', g.area ? 'Clear! Keep walking. Break crates and pick up food if you’re hurt.' : 'Walk forward ' + (T ? 'with the stick on the left.' : 'with W A S D.') + ' The guards are up ahead.');
       if (g.hp < 35) return S('hurt', 'You’re hurt. Hold Guard, sidestep, and look for food.');
       const s = g.stats || {};
-      if (!s.hits) return S('hit', T ? 'Fight! Tap LP, then RP, then RP again for a quick combo.' : 'Fight! Press U, then I, then I again for a quick combo.');
+      if (!s.hits) return S('hit', T ? 'Fight! Keep tapping RP for a ten-hit combo.' : 'Fight! Keep pressing I for a ten-hit combo.');
       if (!s.throws) return S('throw', 'If they block, get close and ' + (T ? 'tap Grab.' : 'press O.') + ' Throws beat blocking.');
       return S('fight', 'Hold Guard when they swing, then hit back. Beat them before the clock runs out.');
     }
