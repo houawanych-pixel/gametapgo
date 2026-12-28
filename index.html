@@ -62,6 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pbar:before{content:"";position:absolute;left:50%;top:calc(5px + env(safe-area-inset-top));width:44px;height:5px;margin-left:-22px;border-radius:9px;background:#ffffff55}
 .pbar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .pbar a,.pbar button{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:800;padding:8px 12px;border-radius:999px;background:#ffffff1f;color:#fff;text-decoration:none}
+@media(max-width:560px){#pfull span{display:none}}
 .pbar .next{background:var(--acc);color:#000}
 .pbar .ps svg{width:18px;height:18px}
 .pbar .ps.saved svg path{fill:var(--pink);stroke:var(--pink)}
@@ -121,7 +122,8 @@ footer button{text-decoration:underline;color:#8a93a6;font-size:12px}
     <button id="close" aria-label="Back to games">✕</button>
     <b id="ptitle"></b>
     <button class="ps" id="psave" aria-label="Save"></button>
-    <a id="pnew" target="_blank" rel="noopener" aria-label="Open full screen">↗</a>
+    <button id="pfull" aria-label="Full screen">⛶ <span>Full screen</span></button>
+    <a id="pnew" target="_blank" rel="noopener" aria-label="Open in its own tab">↗</a>
     <button class="next" id="pnext">Next ▶</button>
   </div>
   <div class="pstage">
@@ -226,12 +228,12 @@ function load(g){
   // a fresh frame each time: reusing one adds steps to the phone's back history
   const old=$("#frame"); if(old) old.remove();
   const f=document.createElement("iframe");
-  f.id="frame"; f.allow="autoplay; fullscreen; gamepad; xr-spatial-tracking"; f.allowFullscreen=true;
+  f.id="frame"; f.allow="autoplay; fullscreen; gamepad; xr-spatial-tracking; microphone 'self'"; f.allowFullscreen=true;
   f.addEventListener("load",()=>$("#ploading").classList.add("done"));
   f.src=g.url; $(".pstage").prepend(f);
   paintSave();
   const oh=$(".phint"); if(oh) oh.remove();
-  $(".pstage").insertAdjacentHTML("beforeend",'<div class="phint">Not for you? Tap Next ▶ or pull the bar down</div>');
+  $(".pstage").insertAdjacentHTML("beforeend",'<div class="phint">Tap Next ▶ for another game, or pull the top bar down to go back</div>');
 }
 function play(id){
   const g = GAMES.find(x=>x.id===id); if(!g) return;
@@ -298,6 +300,11 @@ document.addEventListener("click",e=>{
 });
 $("#close").onclick=closePlayer;
 $("#pnext").onclick=skip;
+// full screen: the game fills the phone and turns sideways. The phone's back button or swipe leaves it.
+(()=>{ const st=$(".pstage"), ask=st.requestFullscreen||st.webkitRequestFullscreen, b=$("#pfull");
+  if(!ask || !(document.fullscreenEnabled||document.webkitFullscreenEnabled)){ b.remove(); return; }
+  b.onclick=async()=>{ try{ await ask.call(st,{navigationUI:"hide"}); await screen.orientation.lock("landscape"); }catch(e){} const f=$("#frame"); if(f) f.focus(); };
+})();
 $("#psave").onclick=()=>{ if(current){ toggleSave(current.id); toast(saved.includes(current.id)?"Saved to My Games":"Removed from My Games"); } };
 
 // Drag the top bar: pull down = back to games, push up = next game
@@ -306,7 +313,7 @@ $("#psave").onclick=()=>{ if(current){ toggleSave(current.id); toast(saved.inclu
   bar.addEventListener("pointerdown",e=>{ if(e.target.closest("button,a")) return; y0=e.clientY; dy=0; p.classList.add("drag"); bar.setPointerCapture(e.pointerId); });
   bar.addEventListener("pointermove",e=>{ if(y0===null) return; dy=e.clientY-y0; p.style.transform=`translateY(${Math.max(dy,-40)}px)`; });
   const end=()=>{ if(y0===null) return; y0=null; p.classList.remove("drag"); p.style.transform="";
-    if(dy>90) closePlayer(); else if(dy<-50) skip(); };
+    if(dy>90) closePlayer(); else if(dy<-16) skip(); };   // the bar sits at the top of the screen, so there is little room to push up
   bar.addEventListener("pointerup",end); bar.addEventListener("pointercancel",end);
 })();
 
