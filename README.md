@@ -7,3 +7,8 @@ Scroll, tap, play game demos in your browser. Live at https://gametapgo.com
 - Pushing to `main` deploys it with GitHub Pages (`.github/workflows/pages.yml`).
 
 The 17+ unlock is a birth-year check stored on the device. It's a placeholder until real accounts exist.
+
+## Games hosted here
+Hova Matrix is at GitHub's 1 GB limit for a site, so new games go in `games/<id>/` here and Hova Matrix links to them.
+- `games/rage-impact/`: web export of https://github.com/houawanych-pixel/rage-impact. Don't edit it here, run `tools/web/site.sh <this repo>` in that project.
+- `aurora/`: copy of `aurora/` in hova-matrix (v1.6), for games hosted here. In the GameTapGo player she is only the guide.
