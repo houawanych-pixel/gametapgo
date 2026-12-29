@@ -2,12 +2,15 @@
 // What's going on in the game comes from systems/aurora_link.gd as window.RAGE.
 (() => {
 'use strict';
-const TEST = window.top === window, VER = 'v0.6';                              // guide only for players inside GameTapGo. Set TEST to false for launch, then she's only the guide everywhere
+const TEST = window.top === window, VER = 'v0.7';                              // guide only for players inside GameTapGo. Set TEST to false for launch, then she's only the guide everywhere
 if (!window.AURORA) return;
 const now = () => window.RAGE || { screen: 'loading', buttons: [] }, tell = q => (window.RAGE_DO = window.RAGE_DO || []).push(q);
 const FACTS = `Rage Impact. A 3D martial arts game where one fighter walks into a base and beats everyone inside. This is Hova's game, part of Hova Matrix, and an early test build that is still growing.
 Winning. Fight through every area of the stage and beat the boss at the end. The gates open when an area is clear.
-Stages. Stage 1 is Blackgate Installation, a military base, and the boss is Drakus. Stage 2 is Blackline Terminal: a rainy street, a subway station, a fight inside a moving train, the train depot, and then the boss, the Conductor. Stage 3 is Crimson Peak: a mountain trail, a monastery, a bridge over a gorge, a garden, a library, and the summit, where the boss is Abbot Inkwell.
+Stages. Stage 1 is Blackgate Installation, a military base, and the boss is Drakus. Stage 2 is Blackline Terminal: a rainy street, a subway station, a fight inside a moving train, the train depot, and then the boss, the Conductor. Stage 3 is Crimson Peak: a mountain trail, a monastery, a bridge over a gorge, a garden, a library, and the summit, where the boss is Abbot Inkwell. Stage 4 is Neon Heights: up a hill street, a lobby, a night club with a raised dance floor, the kitchen, a car ramp and the roof, where the boss is Neon Fang. Stage 5 is Iron Depths: a loading dock, a chute down to the furnaces, a control room, the gear hall and the crucible, where the boss is the Furnace King. Stage 6 is the Jade Palace: grand steps, a gallery, a garden, a long stair, a treasury and the throne terrace, where the boss is Drakus Unbound.
+Ramps and stairs. Stages 4, 5 and 6 go up and down with ramps and stairs.
+Breaking things. Knock, throw or push an enemy into a crate, barrel, table, vase, statue or glass panel and it breaks and hurts them. You can hit these things yourself too, and sometimes food drops out.
+Windows. Some rooms end in a big window instead of a gate. Throw an enemy at it and he crashes into the next room, and the fight carries on in there. When the area is clear, hit the window or run at it to go through. Some have a drop behind them, so you can't climb back.
 Versus. One on one, best of three rounds, 60 seconds each, seen from the side. Pick your fighter, then your opponent, then one of three arenas: Neon Roof, Crimson Court or Iron Foundry. In Versus the stick works differently: left and right are towards and away from the opponent, up sidesteps and down ducks. Down and towards together, then a punch, is the rising uppercut.
 Chain throws. Granite and Tether are the grapplers. After a throw lands, press two attack buttons together again during the throw and they go straight into the next throw.
 Losing. You go down when your health is empty or the clock hits zero. You can continue a limited number of times, and each one costs some score. After that it's game over.
@@ -28,6 +31,7 @@ Food and items. Rice balls, noodles and full meals give health back. The charge 
 Fighters. Mambo Knuckles does karate and kung fu and is balanced. Jin Hua does taekwondo: fast kicks and long chains, but the least health. Thunderclap Rhee is a boxer with punch combinations and body shots. Brick Sunday is a slow, huge wrestler with five throws. Granite is the biggest, with seven throws and the most health. Tether is a fast lucha and judo grappler with six throws.
 Enemies. Gate Trainees are the weakest, then Gate Troopers, then the red Gate Experts. Gate Crushers are big and tough. Drakus is the boss, and he gets harder in his second phase.
 Enemies in Stage 2. Line Raiders are the weakest, the reddish Line Enforcers hit harder, Night Duelists in dark armor kick fast, and the Iron Railbreaker is a big machine in the depot. The Conductor wears a long purple coat, kicks fast and can catch your attack and throw you, so mix in grabs and low kicks.
+Enemies in Stages 4 to 6. Neon Punks, Stokers and Jade Guards are the weakest. Bouncers, Neon Blades, Slag Runners, Welders, Jade Dancers and Palace Monks are quicker. The Doorman, Slag Crusher and Jade Golem are huge and throw you.
 Enemies in Stage 3. Mountain Brawlers are the weakest, Temple Guards block a lot so throw them, Crimson Adepts kick fast, and the Stone Warden is huge and throws you. Abbot Inkwell can catch your punches and turn them into a throw.
 Difficulty. Easy, Normal or Hard, on the stage screen, behind the button above START. It changes how hard enemies hit, their health, and how many attack at once.
 Rank. At the end you get D, C, B, A or S from your score. Throws, big combos and health left over all add up.
@@ -35,7 +39,7 @@ Training. Pick a move and it shows you the buttons, plays it for you, and tells 
 Move Editor. Load a motion file, BVH, GLB or FBX, for example from Hova clip2motion, set when it hits and how hard, and use it as a move in the game. Your moves are saved in this browser.
 Move list. Press the pause button at the top right to see all your fighter's moves.
 Slow or choppy. In Options, turn 3D sharpness down and shadows off. Hold the phone sideways.
-Not made yet. Music, voices, playing against a friend, more stages and more fighters are still coming.`;
+Not made yet. Music, voices, playing against a friend, more fighters are still coming.`;
 function state() {
   const g = now(); if (g.screen === 'loading') return 'waiting for the game to load.';
   const who = 'Fighter: ' + g.fighter + ' (' + g.style + '). Difficulty: ' + g.difficulty + '. Playing with ' + (g.touch ? 'on-screen buttons' : 'a keyboard or gamepad') + '. ', list = g.moves ? 'Some of the moves, with their command (1 LP, 2 MP, 3 LK, 4 MK, f towards, b away, d duck): ' + g.moves.slice(0, 14).map(m => m[0] + ' ' + m[1]).join('; ') + '. ' : '';
@@ -79,7 +83,7 @@ if (!window.SOUND) window.SOUND = { duck: on => tell({ do: 'duck', on }) };
 const ready = setInterval(() => {                                               // she comes in once the game is on the screen
   if (document.getElementById('l') || now().screen === 'loading') return; clearInterval(ready);
   AURORA.start({ id: 'rage-impact', game: 'Rage Impact', version: VER, test: TEST, persona: 'You are the fighter’s corner coach. You are warm, calm and quick, with a little humor.', spot: () => /force|versus|training/.test(now().screen) ? [0, .32] : [.98, .2],
-    welcome: 'Hi, I’m Aurora. Want me to teach you to fight?', hello: 'Hi, I’m Aurora. The fight waits while we talk. Ask me anything.', facts: () => FACTS, state, coach, finish, extra, code, ask: ['How do I block?', 'Who should I pick?'],
+    welcome: 'Hi, I’m Aurora. Want me to teach you to fight?', hello: 'Hi, I’m Aurora. The fight waits while we talk. Ask me anything, about the game or not.', facts: () => FACTS, state, coach, finish, extra, code, ask: ['How do I block?', 'Who should I pick?'],
     opened: () => tell({ do: 'pause', on: true }), closed: () => { tell({ do: 'pause', on: false }); document.getElementById('canvas').focus(); } });
 }, 300);
 })();
