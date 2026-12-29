@@ -3,7 +3,7 @@
 The helper from My Echo Vision, with her free brain, as one file any game page can use. First used in the Homelancer Tabletop (`homelancer-tabletop/guide.js`).
 
 ## Add her to a game
-1. Load her before the game's own scripts, so she catches errors: `<script src="/aurora/aurora.js?v=1.4"></script>` (use the right path from your page).
+1. Load her before the game's own scripts, so she catches errors: `<script src="/aurora/aurora.js?v=1.7"></script>` (use the right path from your page).
 2. After the game's scripts, call `AURORA.start({...})`:
 
 | Setting | What it is |
@@ -31,6 +31,7 @@ The helper from My Echo Vision, with her free brain, as one file any game page c
 The last block is the player's saved game: `base64 -d | gunzip`. Her guess is an AI guess from part of the code, so check it.
 
 ## Good to know
+- She is a chatbot too: outside the game she answers anything from her own knowledge; about the game she sticks to `facts()`. Plain sums work even without the brain.
 - Brain: the free Echo Vision relay (`echo-brain`), with the key kept on the server. It has a limit, and when it's busy or offline she answers from `facts()`.
 - Voice: the phone's own voice. Microphone: the browser's speech recognition. Where a browser has none, people type.
 - Pictures: `idle`, `talk` and `wave` clips from My Echo Vision, colour on the left half and the cut-out on the right.
