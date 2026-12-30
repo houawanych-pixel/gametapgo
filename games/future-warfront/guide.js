@@ -44,6 +44,7 @@ Bringing buildings down. Every building in the city can come down after a few ro
 Skyway. The high road over the plaza can be shot down in pieces. Ramps at both ends go up to it, or hover up.
 Cars and tanks of the power yard. They blow up when shot enough, so don't stand next to them.
 Robots. Humanoid robots lose arms and legs as they get hurt. There are also robot dogs and drones.
+Music. Every map has its own song.
 Day and night. A whole day takes about eight minutes. At night everyone sees less far.
 Not in the game yet. Playing against other people online, and computer players driving vehicles.
 Slow or choppy. The game makes its picture simpler by itself when a phone can't keep up. Closing other apps helps too. Hold the phone sideways.`;
