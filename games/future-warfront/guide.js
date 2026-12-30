@@ -10,7 +10,9 @@ Winning. Each side starts with 250 tickets. Every soldier or humanoid robot that
 Flags. There are five: A Transit, B Gardens, C Plaza, D Market and E Power Yard. Stand near the mast to take one. More friends nearby makes it faster, enemies nearby slow it or take it back.
 Moving on a phone. Left thumb moves; push all the way up to run. Drag on the right side to look around.
 Moving on a computer. W A S D to move, the mouse to look, Shift to run, left click to fire, right click to aim, R to reload, 1 for the rifle and 2 for the rockets.
+Map. Tap the small round map in the corner, or press M, to open the big one. It says where you are, shows the flags, the buildings, what has come down, your side, and enemies who just fired. Tap a place on it to mark it, and tap the X to close it.
 Exosuit. Jump is high, about four and a half meters. Hold jump in the air to hover on the backpack. When the ring round the jump button runs out you glide down. It fills up again on the ground.
+Auto shoot. On a phone, the rifle fires by itself while the crosshair is on an enemy and turns red. The AUTO button turns it off and on, F on a computer. You can also hold FIRE and drag the same thumb to look while you shoot. Rockets never fire by themselves.
 Rifle. 30 shots, then it reloads. A hit on a soldier's head hurts about twice as much. Aim makes it steadier.
 Rockets. One at a time, eight spare. Good against buildings, groups and robots. Don't fire one right in front of you.
 Health. It comes back by itself after about five seconds without being hit. When you go down you're back in five seconds.
