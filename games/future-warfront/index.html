@@ -17,10 +17,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <div id="load"><h1>Future Warfront</h1><div class="bar"><i id="bar"></i></div><div id="msg">Loading the battlefield</div></div>
 <div id="turn">Turn your phone sideways</div>
 <button id="full">Full screen</button>
-<script src="index.js?v=0.6"></script>
+<script src="index.js?v=0.6.1"></script>
 <script>{
-const real=window.fetch.bind(window),got={},total=34580461,$=i=>document.getElementById(i);
-const swap={'index.wasm':['engine.bin?v=0.6','application/wasm'],'index.pck':['game.bin?v=0.6','application/octet-stream']};
+const real=window.fetch.bind(window),got={},total=34588508,$=i=>document.getElementById(i);
+const swap={'index.wasm':['engine.bin?v=0.6.1','application/wasm'],'index.pck':['game.bin?v=0.6.1','application/octet-stream']};
 window.fetch=async(u,o)=>{
   const n=String(u.url||u).split('?')[0].split('/').pop(),s=swap[n];
   if(!s)return real(u,o);
@@ -35,12 +35,12 @@ window.fetch=async(u,o)=>{
   const raw=new ReadableStream({start(c){c.enqueue(first.value)},async pull(c){const q=await rd.read();if(q.done)c.close();else{count(q.value);c.enqueue(q.value)}}});
   return new Response(z?raw.pipeThrough(new DecompressionStream('gzip')):raw,{headers:{'Content-Type':s[1]}});
 };
-const engine=new Engine({args:[],canvasResizePolicy:2,executable:'index',focusCanvas:true,gdextensionLibs:[],experimentalVK:false,fileSizes:{'index.pck':28517936,'index.wasm':35376909}});
+const engine=new Engine({args:[],canvasResizePolicy:2,executable:'index',focusCanvas:true,gdextensionLibs:[],experimentalVK:false,fileSizes:{'index.pck':28528528,'index.wasm':35376909}});
 engine.startGame({canvas:$('canvas')}).then(()=>{$('load').remove()},e=>{$('msg').textContent='The game could not start: '+(e&&e.message||e)});
 const d=document.documentElement;if(!d.requestFullscreen)$('full').remove();else{
 $('full').onclick=async()=>{try{if(document.fullscreenElement)return document.exitFullscreen();await d.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}$('canvas').focus()};
 document.addEventListener('fullscreenchange',()=>{$('full').style.display=document.fullscreenElement?'none':''})}
 document.addEventListener('contextmenu',e=>e.preventDefault());
 }</script>
-<script src="guide.js?v=0.6"></script>
+<script src="guide.js?v=0.6.1"></script>
 </body></html>

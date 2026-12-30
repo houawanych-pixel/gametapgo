@@ -18,6 +18,9 @@ Sniper rifle. Five shots and very strong; one hit takes out a soldier. Tap AIM f
 Heavy gun. 120 shots, very fast, but you walk slower.
 Grenades. Five of them. They go off when they land.
 Binoculars. Number 6 or B. They show the distance, and every enemy you point at gets a red mark for twelve seconds, on the map too.
+Seeing at night. Three small buttons under the map: flashlight (L), night vision (N) and laser pointer (G). Tap again to turn one off.
+Aiming. AIM brings the holographic sight up to your eye on the rifle and the heavy gun, and the full scope on the sniper rifle. The crosshair turns red and closes in when it is on an enemy.
+Empty picture. If the city ever disappears and only the sky is left, the game puts it back by itself in about a second. If it doesn't, reload the page.
 Rifle. 30 shots, then it reloads. A hit on a soldier's head hurts about twice as much. Aim makes it steadier.
 Rockets. One at a time, eight spare. Good against buildings, groups and robots. Don't fire one right in front of you.
 Health. It comes back by itself after about five seconds without being hit. When you go down you're back in five seconds.
