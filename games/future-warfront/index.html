@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Future Warfront</title>
+<meta name="description" content="A near-future conquest shooter: 20 against 20 with robots, five flags, buildings that come down, day and night.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{height:100%;margin:0;background:#0b1016;color:#eef2f4;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:600 16px/1.4 system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#load{position:fixed;inset:0;z-index:2;display:grid;place-content:center;gap:14px;text-align:center;background:linear-gradient(#0b1016b0,#0b1016d8),url(../../img/future-warfront.webp) center 35%/cover #0b1016;padding:16px}
+#load h1{margin:0;font-size:clamp(34px,8vw,64px);line-height:1}
+.bar{width:min(420px,78vw);height:10px;background:#0b1016aa;margin:auto}.bar i{display:block;height:100%;width:0;background:#62d6ff}
+#full{position:fixed;z-index:3;top:calc(8px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));min-width:44px;min-height:44px;padding:0 12px;border:1px solid #fff5;background:#0b1016aa;color:#fff;font:inherit;font-size:14px}
+#turn{position:fixed;left:0;right:0;bottom:38%;text-align:center;pointer-events:none;display:none}
+@media(orientation:portrait) and (max-width:700px){#turn{display:block}}
+</style>
+<script>window.AURORA_QUIET=/^\s*((USER )?(ERROR|WARNING)|at:|OpenGL|\[)/;</script><script src="../../aurora/aurora.js?v=1.7"></script></head><body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="load"><h1>Future Warfront</h1><div class="bar"><i id="bar"></i></div><div id="msg">Loading the battlefield</div></div>
+<div id="turn">Turn your phone sideways</div>
+<button id="full">Full screen</button>
+<script src="index.js?v=0.2"></script>
+<script>{
+const real=window.fetch.bind(window),got={},total=24067511,$=i=>document.getElementById(i);
+const swap={'index.wasm':['engine.bin?v=0.2','application/wasm'],'index.pck':['game.bin?v=0.2','application/octet-stream']};
+window.fetch=async(u,o)=>{
+  const n=String(u.url||u).split('?')[0].split('/').pop(),s=swap[n];
+  if(!s)return real(u,o);
+  const r=await real(s[0]);
+  if(!r.ok)throw new Error('could not load '+s[0]);
+  const rd=r.body.getReader();got[n]=0;
+  const count=v=>{got[n]+=v.length;const t=Object.values(got).reduce((a,b)=>a+b,0);if(!$('load'))return;
+    $('bar').style.width=Math.min(100,t/total*100)+'%';
+    $('msg').textContent=t<total*.995?'Loading the battlefield, '+Math.round(t/1e6)+' of '+Math.round(total/1e6)+' MB':'Building the city'};
+  const first=await rd.read();count(first.value);
+  const z=first.value[0]===31&&first.value[1]===139;   // the host may already have unpacked it on the way
+  const raw=new ReadableStream({start(c){c.enqueue(first.value)},async pull(c){const q=await rd.read();if(q.done)c.close();else{count(q.value);c.enqueue(q.value)}}});
+  return new Response(z?raw.pipeThrough(new DecompressionStream('gzip')):raw,{headers:{'Content-Type':s[1]}});
+};
+const engine=new Engine({args:[],canvasResizePolicy:2,executable:'index',focusCanvas:true,gdextensionLibs:[],experimentalVK:false,fileSizes:{'index.pck':17948624,'index.wasm':35376909}});
+engine.startGame({canvas:$('canvas')}).then(()=>{$('load').remove()},e=>{$('msg').textContent='The game could not start: '+(e&&e.message||e)});
+const d=document.documentElement;if(!d.requestFullscreen)$('full').remove();else{
+$('full').onclick=async()=>{try{if(document.fullscreenElement)return document.exitFullscreen();await d.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}$('canvas').focus()};
+document.addEventListener('fullscreenchange',()=>{$('full').style.display=document.fullscreenElement?'none':''})}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+}</script>
+<script src="guide.js?v=0.2"></script>
+</body></html>

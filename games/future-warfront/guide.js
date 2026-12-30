@@ -1,0 +1,46 @@
+// What Aurora knows about Future Warfront. The guide herself is ../../aurora/aurora.js, the same one in every game.
+// What's going on in the battle comes from the game (src/bridge.gd) as window.WARFRONT.
+(() => {
+'use strict';
+const TEST = window.top === window;      // set to false for launch, then she's only the guide
+if (!window.AURORA) return;
+const now = () => window.WARFRONT || { screen: 'loading' }, tell = q => (window.WARFRONT_DO = window.WARFRONT_DO || []).push(q);
+const FACTS = `Future Warfront. A near-future battle, 20 against 20, blue against red, with robots on top. This is Hova's game and an early test build. All the other fighters are played by the computer.
+Winning. Each side starts with 250 tickets. Every soldier or humanoid robot that goes down costs their side one ticket. A side that holds more flags, and at least three, makes the other side lose tickets over time. The first side with no tickets loses.
+Flags. There are five: A Transit, B Gardens, C Plaza, D Market and E Power Yard. Stand near the mast to take one. More friends nearby makes it faster, enemies nearby slow it or take it back.
+Moving on a phone. Left thumb moves; push all the way up to run. Drag on the right side to look around.
+Moving on a computer. W A S D to move, the mouse to look, Shift to run, left click to fire, right click to aim, R to reload, 1 for the rifle and 2 for the rockets.
+Exosuit. Jump is high, about four and a half meters. Hold jump in the air to hover on the backpack. When the ring round the jump button runs out you glide down. It fills up again on the ground.
+Rifle. 30 shots, then it reloads. A hit on a soldier's head hurts about twice as much. Aim makes it steadier.
+Rockets. One at a time, eight spare. Good against buildings, groups and robots. Don't fire one right in front of you.
+Health. It comes back by itself after about five seconds without being hit. When you go down you're back in five seconds.
+Buildings. Every building in the city can come down after a few rockets. Tall towers tip over, wide ones cave in. The rubble stays, and you can climb it and hide behind it. The buildings inside the two bases can't be broken.
+Skyway. The high road over the plaza can be shot down in pieces. Ramps at both ends go up to it, or hover up.
+Cars and tanks of the power yard. They blow up when shot enough, so don't stand next to them.
+Robots. Humanoid robots lose arms and legs as they get hurt. There are also robot dogs and drones.
+Day and night. A whole day takes about eight minutes. At night everyone sees less far.
+Not in the game yet. Vehicles you can drive, going inside buildings, a sniper rifle and choosing your own team colors.
+Slow or choppy. The game makes its picture simpler by itself when a phone can't keep up. Closing other apps helps too. Hold the phone sideways.`;
+function state() {
+  const g = now(); if (g.screen === 'loading') return 'waiting for the game to load.'; if (g.screen === 'menu') return 'On the start screen, picking blue or red.';
+  return (g.screen === 'over' ? 'The battle is over, the player ' + (g.won ? 'won. ' : 'lost. ') : 'In the battle on the ' + g.team + ' side. ') + 'Tickets: Blue ' + g.tickets[0] + ', Red ' + g.tickets[1] + '. Flags: ' + g.flags.map(f => f.n + ' held by ' + f.who + ', ' + f.m + ' meters away').join('; ') + '. Clock ' + g.hour + (g.night ? ', night' : ', day') + '. ' + (g.up ? 'Health ' + g.health + ', holding the ' + g.weapon + ' with ' + g.ammo + ' loaded and ' + g.spare + ' spare. ' : 'The player is down and coming back in a moment. ') + g.kills + ' kills, ' + g.deaths + ' times down. ' + g.down + ' buildings or skyway pieces have come down. ' + g.fps + ' frames a second at ' + Math.round(g.scale * 100) + '% picture size.';
+}
+let did = {}, since = 0, last = '';
+function step() {
+  const g = now(); if (g.screen === 'loading') return undefined; if (g.screen === 'menu') { did = {}; return ['menu', 'Pick your side, Blue or Red, and the battle starts.']; } if (g.screen === 'over') return null; if (!g.up) return undefined;
+  const open = g.flags.filter(f => f.who !== g.team).sort((a, b) => a.m - b.m)[0];
+  if (!did.go) { if (g.flags.some(f => f.m < 20)) did.go = 1; else if (open) return ['go' + open.n, 'Follow the letters on your screen. Flag ' + open.n + ' is ' + Math.round(open.m / 10) * 10 + ' meters away. Push the stick all the way up to run.']; }
+  if (!did.fly) { if (g.height > 3) did.fly = 1; else return ['fly', 'Try your suit: jump, and keep holding jump in the air. You hover, then glide.']; }
+  if (!did.boom) { if (g.down > 0) did.boom = 1; else return ['boom', 'Switch to the rocket and shoot a tower a few times. It comes down, and the rubble is new cover.']; }
+  return null;
+}
+function coach() { const s = step(); if (!s) return s; if (s[0] !== last) { last = s[0]; since = Date.now(); } if (s[0] !== 'menu' && Date.now() - since > 14000) return null; return { id: s[0], text: s[1], sel: '' }; }
+function finish() { const g = now(); return g.screen === 'over' ? (g.won ? 'We won! Tap to play again. Tap me any time.' : 'We lost this one. Hold three flags and their tickets run down. Tap me any time.') : did.boom ? 'You’ve got it. Hold three flags or more and we win. Tap me any time.' : null; }
+const code = () => fetch('code.json').then(r => r.json()).catch(() => ({}));
+const ready = setInterval(() => {
+  if (document.getElementById('load') || now().screen === 'loading') return; clearInterval(ready);
+  window.AURORA.start({ id: 'future-warfront', game: 'Future Warfront', version: now().version, test: TEST, persona: 'In this battle you are the soldier’s eyes in the sky. You are warm, calm and quick, with a little humor.', spot: () => innerHeight > innerWidth ? [.98, .2] : [.27, .02],
+    welcome: 'Hi, I’m Aurora. Want me to teach you to play?', hello: 'Hi, I’m Aurora. The battle waits while we talk. Ask me anything.', facts: () => FACTS, state, coach, finish, code, ask: ['How do I win?', 'How do I hover?'],
+    extra: () => ['Battle data: ' + JSON.stringify(now()).slice(0, 2000)], opened: () => tell('pause'), closed: () => { tell('resume'); document.getElementById('canvas').focus(); } });
+}, 300);
+})();
