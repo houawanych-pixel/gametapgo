@@ -8,7 +8,7 @@ const now = () => window.WARFRONT || { screen: 'loading' }, tell = q => (window.
 const FACTS = `Future Warfront. A near-future battle, 20 against 20, blue against red, with robots on top. This is Hova's game and an early test build. All the other fighters are played by the computer.
 The three games. Pick one on the start screen: Conquest, Bomb or Hostage. Under each side are its main color and second color; tap one to change it, and it stays saved.
 Bomb. Eight against eight, one life a round, first side to win four rounds. The right side plants the bomb at site A or B: stand there, tap PLANT and hold still for 3 seconds. It goes off after 40 seconds. The left side guards both sites, or taps DEFUSE next to the bomb and holds still for 5 seconds. If you go down you watch a teammate until the next round.
-Hostage. Eight against eight, one life a round. The left side reaches three people at the market, taps FOLLOW ME and leads them to the green mark in the transit yard. The right side stops them until time runs out.
+Hostage. Eight against eight, one life a round. The left side reaches three people, scientists and medics, at the market, taps FOLLOW ME and leads them to the green mark in the transit yard. The right side stops them until time runs out.
 Winning Conquest. Each side starts with 250 tickets. Every soldier or humanoid robot that goes down costs their side one ticket. A side that holds more flags, and at least three, makes the other side lose tickets over time. The first side with no tickets loses.
 Flags. There are five: A Transit, B Gardens, C Plaza, D Market and E Power Yard. Stand near the mast to take one. More friends nearby makes it faster, enemies nearby slow it or take it back.
 Moving on a phone. Left thumb moves; push all the way up to run. Drag on the right side to look around.
@@ -19,22 +19,24 @@ Auto shoot. On a phone, the rifle fires by itself while the crosshair is on an e
 Weapons. You carry six. Tap the yellow weapon name at the bottom, or press 1 to 6, to pick from the cards. The swap button goes back to the last one you held. Standing in your base or at a flag you hold fills your ammo.
 Sniper rifle. Five shots and very strong; one hit takes out a soldier. Tap AIM for the scope. Stand still for a steady shot. Auto shoot works with it only while you look through the scope.
 Heavy gun. 120 shots, very fast, but you walk slower.
-Grenades. Five of them. They go off when they land.
+Grenades. Ten of them. They go off when they land.
 Binoculars. Number 6 or B. They show the distance, and every enemy you point at gets a red mark for twelve seconds, on the map too.
+Seeing enemies. An enemy in plain sight within about 90 meters gets a small red mark over the head. Blue armor and red armor show the sides.
 Seeing at night. Three small buttons under the map: flashlight (L), night vision (N) and laser pointer (G). Tap again to turn one off.
 Aiming. AIM brings the holographic sight up to your eye on the rifle and the heavy gun, and the full scope on the sniper rifle. The crosshair turns red and closes in when it is on an enemy.
 Rifle. 30 shots, then it reloads. A hit on a soldier's head hurts about twice as much. Aim makes it steadier.
-Rockets. One at a time, eight spare. Good against buildings, groups and robots. Don't fire one right in front of you.
+Rockets. Four loaded and 28 spare, and they fill up at your base or a flag you hold. Good against buildings, groups and robots. Don't fire one right in front of you.
 Health. It comes back by itself after about five seconds without being hit. When you go down you're back in five seconds.
-Vehicles. Walk up to one and tap the DRIVE, RIDE, FLY or CLIMB IN button, or press E. Tap EXIT to get out. Every car, van and tanker on the street can be driven, and you can shoot your rifle from it. Each base also has two bikes, two gliders, a six-legged walker, a mech and a fighter, and more bikes and gliders wait in the city. Yellow squares on both maps show them. You can take the other side's too. They come back about half a minute after they're destroyed. Only the player drives for now.
+Vehicles. Walk up to one and tap the DRIVE, RIDE, FLY or CLIMB IN button, or press E. Tap EXIT to get out. Every car, van and tanker on the street can be driven, and you can shoot your rifle from it. Each base also has two bikes, two gliders, a tank walker, a mech and a gunship, and more bikes and gliders wait in the city. Yellow squares on both maps show them. You can take the other side's too. They come back about half a minute after they're destroyed. Only the player drives for now.
 Bike. The fastest thing on the ground, with light guns. You sit in the open, so you can be hit.
 Glider. A flying board you stand on. It goes where you look when you push forward, UP climbs. It has guns and drops bombs.
-Walker. Six legs and heavy armor. It steps over cars and barriers. Machine gun and a big cannon.
-Mech. Minigun and a salvo of six rockets, and it can fly up for a moment with UP.
-Fighter. UP lifts it off, push forward for speed, pull back to slow down and hover. The nose follows where you look. Guns and missiles. Don't hit a building.
+Walker. A tank on four legs with heavy armor. It steps over cars and barriers. Machine gun, a big cannon, and ROCKETS (3 on a computer) sends eight at once.
+Mech. Minigun and a salvo of six rockets. SWORD, or V on a computer, draws a blade: tap again for the second and third cut. It hits people, machines and walls.
+Gunship. It flies on thrust. It has guns and missiles. Don't hit a building.
+Thrust, for the gunship and the mech. Hold THRUST, or space on a computer. With the stick left alone you go straight up. Push the stick forward, back or sideways while you hold it and you thrust that way. Let go and you slowly float down. The mech's thrust runs out; the ring on the button shows how much is left and it refills on the ground.
 Driving. Cars and bikes steer with the left stick and the view follows by itself. The big weapon is the button that shows its name, or 2 on a computer.
 Going inside. The square four-floor office blocks can be entered. The front doors slide open when you walk up, and the OPEN button, or E on a computer, works the doors inside. Take the stairs or the lift, shoot from the windows, and go up to the roof. There are ten of them, near the flags and the plaza. You can break the windows and climb in too.
-Broken buildings. The other buildings are closed until you blast them. Then the floors, stairs and rooms inside show and you can climb in.
+Broken buildings. The other buildings are closed until you blast them. The first big hit opens a way in at street level and the floors, stairs and rooms inside show. Keep hitting it and it collapses into rubble that stays.
 Hook. HOOK, or Q, fires a line at whatever is under the crosshair up to 70 meters away and reels you in. It lifts you over a roof edge. Press again to let go. It also goes through windows.
 Bringing buildings down. Every building in the city can come down after a few rockets. Tall towers tip over, wide ones cave in. The rubble stays, and you can climb it and hide behind it. The buildings inside the two bases can't be broken.
 Skyway. The high road over the plaza can be shot down in pieces. Ramps at both ends go up to it, or hover up.
