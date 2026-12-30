@@ -16,6 +16,13 @@ Auto shoot. On a phone, the rifle fires by itself while the crosshair is on an e
 Rifle. 30 shots, then it reloads. A hit on a soldier's head hurts about twice as much. Aim makes it steadier.
 Rockets. One at a time, eight spare. Good against buildings, groups and robots. Don't fire one right in front of you.
 Health. It comes back by itself after about five seconds without being hit. When you go down you're back in five seconds.
+Vehicles. Walk up to one and tap the DRIVE, RIDE, FLY or CLIMB IN button, or press E. Tap EXIT to get out. Every car, van and tanker on the street can be driven, and you can shoot your rifle from it. Each base also has two bikes, two gliders, a six-legged walker, a mech and a fighter, and more bikes and gliders wait in the city. Yellow squares on both maps show them. You can take the other side's too. They come back about half a minute after they're destroyed. Only the player drives for now.
+Bike. The fastest thing on the ground, with light guns. You sit in the open, so you can be hit.
+Glider. A flying board you stand on. It goes where you look when you push forward, UP climbs. It has guns and drops bombs.
+Walker. Six legs and heavy armor. It steps over cars and barriers. Machine gun and a big cannon.
+Mech. Minigun and a salvo of six rockets, and it can fly up for a moment with UP.
+Fighter. UP lifts it off, push forward for speed, pull back to slow down and hover. The nose follows where you look. Guns and missiles. Don't hit a building.
+Driving. Cars and bikes steer with the left stick and the view follows by itself. The big weapon is the button that shows its name, or 2 on a computer.
 Going inside. The square four-floor office blocks can be entered. The front doors slide open when you walk up, and the OPEN button, or E on a computer, works the doors inside. Take the stairs or the lift, shoot from the windows, and go up to the roof. There are ten of them, near the flags and the plaza. You can break the windows and climb in too.
 Broken buildings. The other buildings are closed until you blast them. Then the floors, stairs and rooms inside show and you can climb in.
 Hook. HOOK, or Q, fires a line at whatever is under the crosshair up to 70 meters away and reels you in. It lifts you over a roof edge. Press again to let go. It also goes through windows.
@@ -24,11 +31,11 @@ Skyway. The high road over the plaza can be shot down in pieces. Ramps at both e
 Cars and tanks of the power yard. They blow up when shot enough, so don't stand next to them.
 Robots. Humanoid robots lose arms and legs as they get hurt. There are also robot dogs and drones.
 Day and night. A whole day takes about eight minutes. At night everyone sees less far.
-Not in the game yet. Vehicles you can drive, a sniper rifle and choosing your own team colors.
+Not in the game yet. A sniper rifle and choosing your own team colors.
 Slow or choppy. The game makes its picture simpler by itself when a phone can't keep up. Closing other apps helps too. Hold the phone sideways.`;
 function state() {
   const g = now(); if (g.screen === 'loading') return 'waiting for the game to load.'; if (g.screen === 'menu') return 'On the start screen, picking blue or red.';
-  return (g.screen === 'over' ? 'The battle is over, the player ' + (g.won ? 'won. ' : 'lost. ') : 'In the battle on the ' + g.team + ' side. ') + 'Tickets: Blue ' + g.tickets[0] + ', Red ' + g.tickets[1] + '. Flags: ' + g.flags.map(f => f.n + ' held by ' + f.who + ', ' + f.m + ' meters away').join('; ') + '. Clock ' + g.hour + (g.night ? ', night' : ', day') + '. ' + (g.up ? 'Health ' + g.health + ', holding the ' + g.weapon + ' with ' + g.ammo + ' loaded and ' + g.spare + ' spare. ' : 'The player is down and coming back in a moment. ') + g.kills + ' kills, ' + g.deaths + ' times down. ' + g.down + ' buildings or skyway pieces have come down. ' + g.fps + ' frames a second at ' + Math.round(g.scale * 100) + '% picture size.';
+  return (g.screen === 'over' ? 'The battle is over, the player ' + (g.won ? 'won. ' : 'lost. ') : 'In the battle on the ' + g.team + ' side. ') + 'Tickets: Blue ' + g.tickets[0] + ', Red ' + g.tickets[1] + '. Flags: ' + g.flags.map(f => f.n + ' held by ' + f.who + ', ' + f.m + ' meters away').join('; ') + '. Clock ' + g.hour + (g.night ? ', night' : ', day') + '. ' + (g.riding ? 'In a ' + g.riding + ' at ' + g.machine + ' percent. ' : '') + (g.up ? 'Health ' + g.health + ', holding the ' + g.weapon + ' with ' + g.ammo + ' loaded and ' + g.spare + ' spare. ' : 'The player is down and coming back in a moment. ') + g.kills + ' kills, ' + g.deaths + ' times down. ' + g.down + ' buildings or skyway pieces have come down. ' + g.fps + ' frames a second at ' + Math.round(g.scale * 100) + '% picture size.';
 }
 let did = {}, since = 0, last = '';
 function step() {
@@ -36,6 +43,7 @@ function step() {
   const open = g.flags.filter(f => f.who !== g.team).sort((a, b) => a.m - b.m)[0];
   if (!did.go) { if (g.flags.some(f => f.m < 20)) did.go = 1; else if (open) return ['go' + open.n, 'Follow the letters on your screen. Flag ' + open.n + ' is ' + Math.round(open.m / 10) * 10 + ' meters away. Push the stick all the way up to run.']; }
   if (!did.fly) { if (g.height > 3) did.fly = 1; else return ['fly', 'Try your suit: jump, and keep holding jump in the air. You hover, then glide.']; }
+  if (!did.ride) { if (g.riding) did.ride = 1; else if (g.use && /DRIVE|RIDE|FLY|CLIMB/.test(g.use)) return ['ride', 'You can take that one. Tap ' + g.use + ' and go.']; }
   if (!did.boom) { if (g.down > 0) did.boom = 1; else return ['boom', 'Switch to the rocket and shoot a tower a few times. It comes down, and the rubble is new cover.']; }
   if (!did.hook) { if (g.hooked) did.hook = 1; else return ['hook', 'Try the hook: point at a roof edge and tap HOOK. It pulls you up.']; }
   return null;
