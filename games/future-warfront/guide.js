@@ -6,7 +6,10 @@ const TEST = window.top === window;      // set to false for launch, then she's 
 if (!window.AURORA) return;
 const now = () => window.WARFRONT || { screen: 'loading' }, tell = q => (window.WARFRONT_DO = window.WARFRONT_DO || []).push(q);
 const FACTS = `Future Warfront. A near-future battle, 20 against 20, blue against red, with robots on top. This is Hova's game and an early test build. All the other fighters are played by the computer.
-Winning. Each side starts with 250 tickets. Every soldier or humanoid robot that goes down costs their side one ticket. A side that holds more flags, and at least three, makes the other side lose tickets over time. The first side with no tickets loses.
+The three games. Pick one on the start screen: Conquest, Bomb or Hostage. Under each side are its main color and second color; tap one to change it, and it stays saved.
+Bomb. Eight against eight, one life a round, first side to win four rounds. The right side plants the bomb at site A or B: stand there, tap PLANT and hold still for 3 seconds. It goes off after 40 seconds. The left side guards both sites, or taps DEFUSE next to the bomb and holds still for 5 seconds. If you go down you watch a teammate until the next round.
+Hostage. Eight against eight, one life a round. The left side reaches three people at the market, taps FOLLOW ME and leads them to the green mark in the transit yard. The right side stops them until time runs out.
+Winning Conquest. Each side starts with 250 tickets. Every soldier or humanoid robot that goes down costs their side one ticket. A side that holds more flags, and at least three, makes the other side lose tickets over time. The first side with no tickets loses.
 Flags. There are five: A Transit, B Gardens, C Plaza, D Market and E Power Yard. Stand near the mast to take one. More friends nearby makes it faster, enemies nearby slow it or take it back.
 Moving on a phone. Left thumb moves; push all the way up to run. Drag on the right side to look around.
 Moving on a computer. W A S D to move, the mouse to look, Shift to run, left click to fire, right click to aim, R to reload, 1 to 6 for weapons.
@@ -39,15 +42,15 @@ Skyway. The high road over the plaza can be shot down in pieces. Ramps at both e
 Cars and tanks of the power yard. They blow up when shot enough, so don't stand next to them.
 Robots. Humanoid robots lose arms and legs as they get hurt. There are also robot dogs and drones.
 Day and night. A whole day takes about eight minutes. At night everyone sees less far.
-Not in the game yet. Choosing your own team colors.
+Not in the game yet. Playing against other people online, and computer players driving vehicles.
 Slow or choppy. The game makes its picture simpler by itself when a phone can't keep up. Closing other apps helps too. Hold the phone sideways.`;
 function state() {
-  const g = now(); if (g.screen === 'loading') return 'waiting for the game to load.'; if (g.screen === 'menu') return 'On the start screen, picking blue or red.';
-  return (g.screen === 'over' ? 'The battle is over, the player ' + (g.won ? 'won. ' : 'lost. ') : 'In the battle on the ' + g.team + ' side. ') + 'Tickets: Blue ' + g.tickets[0] + ', Red ' + g.tickets[1] + '. Flags: ' + g.flags.map(f => f.n + ' held by ' + f.who + ', ' + f.m + ' meters away').join('; ') + '. Clock ' + g.hour + (g.night ? ', night' : ', day') + '. ' + (g.riding ? 'In a ' + g.riding + ' at ' + g.machine + ' percent. ' : '') + (g.up ? 'Health ' + g.health + ', holding the ' + g.weapon + ' with ' + g.ammo + ' loaded and ' + g.spare + ' spare. ' : 'The player is down and coming back in a moment. ') + g.kills + ' kills, ' + g.deaths + ' times down. ' + g.down + ' buildings or skyway pieces have come down. ' + g.fps + ' frames a second at ' + Math.round(g.scale * 100) + '% picture size.';
+  const g = now(); if (g.screen === 'battle' && g.mode && g.mode !== 'conquest') return 'In a ' + g.mode + ' round on the ' + g.team + ' side. Rounds won ' + g.names[0] + ' and ' + g.names[1] + ': ' + g.round + '. ' + (g.up ? 'Health ' + g.health + ', holding the ' + g.weapon + '.' : 'The player is out until the next round.'); if (g.screen === 'loading') return 'waiting for the game to load.'; if (g.screen === 'menu') return 'On the start screen, picking blue or red.';
+  return (g.screen === 'over' ? 'The battle is over, the player ' + (g.won ? 'won. ' : 'lost. ') : 'In the battle on the ' + g.team + ' side. ') + 'Tickets: ' + g.names[0] + ' ' + g.tickets[0] + ', ' + g.names[1] + ' ' + g.tickets[1] + '. Flags: ' + g.flags.map(f => f.n + ' held by ' + f.who + ', ' + f.m + ' meters away').join('; ') + '. Clock ' + g.hour + (g.night ? ', night' : ', day') + '. ' + (g.riding ? 'In a ' + g.riding + ' at ' + g.machine + ' percent. ' : '') + (g.up ? 'Health ' + g.health + ', holding the ' + g.weapon + ' with ' + g.ammo + ' loaded and ' + g.spare + ' spare. ' : 'The player is down and coming back in a moment. ') + g.kills + ' kills, ' + g.deaths + ' times down. ' + g.down + ' buildings or skyway pieces have come down. ' + g.fps + ' frames a second at ' + Math.round(g.scale * 100) + '% picture size.';
 }
 let did = {}, since = 0, last = '';
 function step() {
-  const g = now(); if (g.screen === 'loading') return undefined; if (g.screen === 'menu') { did = {}; return ['menu', 'Pick your side, Blue or Red, and the battle starts.']; } if (g.screen === 'over') return null; if (!g.up) return undefined;
+  const g = now(); if (g.screen === 'loading') return undefined; if (g.screen === 'menu') { did = {}; return ['menu', 'Pick a game at the top, then tap your side and it starts.']; } if (g.screen === 'over') return null; if (!g.up) return undefined; if (g.mode && g.mode !== 'conquest') return null;
   const open = g.flags.filter(f => f.who !== g.team).sort((a, b) => a.m - b.m)[0];
   if (!did.go) { if (g.flags.some(f => f.m < 20)) did.go = 1; else if (open) return ['go' + open.n, 'Follow the letters on your screen. Flag ' + open.n + ' is ' + Math.round(open.m / 10) * 10 + ' meters away. Push the stick all the way up to run.']; }
   if (!did.fly) { if (g.height > 3) did.fly = 1; else return ['fly', 'Try your suit: jump, and keep holding jump in the air. You hover, then glide.']; }
