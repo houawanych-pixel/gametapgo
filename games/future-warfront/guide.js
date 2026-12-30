@@ -16,12 +16,15 @@ Auto shoot. On a phone, the rifle fires by itself while the crosshair is on an e
 Rifle. 30 shots, then it reloads. A hit on a soldier's head hurts about twice as much. Aim makes it steadier.
 Rockets. One at a time, eight spare. Good against buildings, groups and robots. Don't fire one right in front of you.
 Health. It comes back by itself after about five seconds without being hit. When you go down you're back in five seconds.
-Buildings. Every building in the city can come down after a few rockets. Tall towers tip over, wide ones cave in. The rubble stays, and you can climb it and hide behind it. The buildings inside the two bases can't be broken.
+Going inside. The square four-floor office blocks can be entered. The front doors slide open when you walk up, and the OPEN button, or E on a computer, works the doors inside. Take the stairs or the lift, shoot from the windows, and go up to the roof. There are ten of them, near the flags and the plaza. You can break the windows and climb in too.
+Broken buildings. The other buildings are closed until you blast them. Then the floors, stairs and rooms inside show and you can climb in.
+Hook. HOOK, or Q, fires a line at whatever is under the crosshair up to 70 meters away and reels you in. It lifts you over a roof edge. Press again to let go. It also goes through windows.
+Bringing buildings down. Every building in the city can come down after a few rockets. Tall towers tip over, wide ones cave in. The rubble stays, and you can climb it and hide behind it. The buildings inside the two bases can't be broken.
 Skyway. The high road over the plaza can be shot down in pieces. Ramps at both ends go up to it, or hover up.
 Cars and tanks of the power yard. They blow up when shot enough, so don't stand next to them.
 Robots. Humanoid robots lose arms and legs as they get hurt. There are also robot dogs and drones.
 Day and night. A whole day takes about eight minutes. At night everyone sees less far.
-Not in the game yet. Vehicles you can drive, going inside buildings, a sniper rifle and choosing your own team colors.
+Not in the game yet. Vehicles you can drive, a sniper rifle and choosing your own team colors.
 Slow or choppy. The game makes its picture simpler by itself when a phone can't keep up. Closing other apps helps too. Hold the phone sideways.`;
 function state() {
   const g = now(); if (g.screen === 'loading') return 'waiting for the game to load.'; if (g.screen === 'menu') return 'On the start screen, picking blue or red.';
@@ -34,6 +37,7 @@ function step() {
   if (!did.go) { if (g.flags.some(f => f.m < 20)) did.go = 1; else if (open) return ['go' + open.n, 'Follow the letters on your screen. Flag ' + open.n + ' is ' + Math.round(open.m / 10) * 10 + ' meters away. Push the stick all the way up to run.']; }
   if (!did.fly) { if (g.height > 3) did.fly = 1; else return ['fly', 'Try your suit: jump, and keep holding jump in the air. You hover, then glide.']; }
   if (!did.boom) { if (g.down > 0) did.boom = 1; else return ['boom', 'Switch to the rocket and shoot a tower a few times. It comes down, and the rubble is new cover.']; }
+  if (!did.hook) { if (g.hooked) did.hook = 1; else return ['hook', 'Try the hook: point at a roof edge and tap HOOK. It pulls you up.']; }
   return null;
 }
 function coach() { const s = step(); if (!s) return s; if (s[0] !== last) { last = s[0]; since = Date.now(); } if (s[0] !== 'menu' && Date.now() - since > 14000) return null; return { id: s[0], text: s[1], sel: '' }; }
