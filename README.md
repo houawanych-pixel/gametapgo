@@ -8,9 +8,10 @@ Scroll, tap, play game demos in your browser. Live at https://gametapgo.com
 
 The 17+ unlock is a birth-year check stored on the device. It's a placeholder until real accounts exist.
 
-## Games hosted here
-Hova Matrix is at GitHub's 1 GB limit for a site, so new games go in `games/<id>/` here and Hova Matrix links to them.
-- `games/rage-impact/`: web export of https://github.com/houawanych-pixel/rage-impact. Don't edit it here, run `tools/web/site.sh <this repo>` in that project.
-- `games/future-warfront/`: web export of https://github.com/houawanych-pixel/future-warfront. Don't edit it here, run `web/publish.sh <this repo>` in that project.
-- `games/global-mecha-strike/`, `games/cross-collision/`, `games/chanobi/`, `games/ai-race/`: moved here from hova-matrix on December 28, 2026. Update them here. Old hova-matrix links send people on.
-- `aurora/`: copy of `aurora/` in hova-matrix (v1.6), for games hosted here. In the GameTapGo player she is only the guide.
+## Where the games live
+GameTapGo is the front door. The games live on the Hova Matrix sites on GitHub Pages, about 1 GB each, and open in the player here. Aurora's brain works there without any setup.
+- hova-matrix-2: Homelancer Tabletop.
+- hova-matrix-3: Rage Impact, Global Mecha Strike, Cross Collision, Chanobi, AI Race. Moved from here on December 30, 2026; the old addresses send people on.
+- hova-matrix-4: empty, for new games.
+- `games/future-warfront/` is still here: web export of https://github.com/houawanych-pixel/future-warfront. Don't edit it here, run `web/publish.sh <this repo>` in that project.
+- `aurora/`: the shared helper (v1.8), used by Future Warfront here. In the GameTapGo player she is only the guide.

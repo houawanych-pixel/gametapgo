@@ -149,17 +149,19 @@ const GAMES = [
   {id:"homelancer", title:"Homelancer", tag:"Fly your ship between stations and planets in a living galaxy.",
    age:10, rating:"10+", img:"img/homelancer.webp", url:"https://houawanych-pixel.github.io/homelancer-digital/"},
   {id:"rage-impact", title:"Rage Impact", tag:"Six stages with ramps, breakables and windows to smash through, or go one on one in Versus. Six fighters, big combos and huge throws.",
-   age:13, rating:"13+", img:"img/rage-impact.webp", url:"games/rage-impact/"},
+   age:13, rating:"13+", img:"img/rage-impact.webp", url:"https://houawanych-pixel.github.io/hova-matrix-3/rage-impact/"},
   {id:"future-warfront", title:"Future Warfront", tag:"Twenty against twenty in a future city. Take the flags, hover over the streets and bring whole towers down.",
    age:13, rating:"13+", img:"img/future-warfront.webp", url:"games/future-warfront/"},
   {id:"global-mecha-strike", title:"Global Mecha Strike", tag:"Lead squads and five mechs that turn into ships. Break in and blow up the reactor.",
-   age:10, rating:"10+", img:"img/global-mecha-strike.webp", url:"games/global-mecha-strike/play/"},
+   age:10, rating:"10+", img:"img/global-mecha-strike.webp", url:"https://houawanych-pixel.github.io/hova-matrix-3/global-mecha-strike/play/"},
   {id:"cross-collision", title:"Cross Collision", tag:"Three on three tag fighting. Call in partners and smash rivals through the arena.",
-   age:10, rating:"10+", img:"img/cross-collision.webp", url:"games/cross-collision/play/"},
+   age:10, rating:"10+", img:"img/cross-collision.webp", url:"https://houawanych-pixel.github.io/hova-matrix-3/cross-collision/play/"},
   {id:"chanobi", title:"Chanobi", tag:"Hide, climb and strike from the shadows on the way to Tsukikage Castle.",
-   age:13, rating:"13+", img:"img/chanobi.webp", url:"games/chanobi/play/"},
+   age:13, rating:"13+", img:"img/chanobi.webp", url:"https://houawanych-pixel.github.io/hova-matrix-3/chanobi/play/"},
   {id:"ai-race", title:"AI Race", tag:"A board game race to build the smartest AI by year five.",
-   age:10, rating:"10+", img:"img/ai-race.webp", url:"games/ai-race/"},
+   age:10, rating:"10+", img:"img/ai-race.webp", url:"https://houawanych-pixel.github.io/hova-matrix-3/ai-race/"},
+  {id:"homelancer-tabletop", title:"Homelancer Tabletop", tag:"The board game. Ride the trade lanes, hunt bounties and break into ships floor by floor.",
+   age:10, rating:"10+", img:"img/homelancer-tabletop.webp", url:"https://houawanych-pixel.github.io/hova-matrix-2/homelancer-tabletop/play/"},
   {id:"hovagi", title:"Hovagi", tag:"Sneak past guards, stay hidden, and switch to first-person when it gets loud.",
    age:17, rating:"17+ MATURE", img:"img/hovagi.webp", url:"https://houawanych-pixel.github.io/hovagi-six-stage-demo/"},
 ];
@@ -230,7 +232,7 @@ function load(g){
   // a fresh frame each time: reusing one adds steps to the phone's back history
   const old=$("#frame"); if(old) old.remove();
   const f=document.createElement("iframe");
-  f.id="frame"; f.allow="autoplay; fullscreen; gamepad; xr-spatial-tracking; microphone 'self'"; f.allowFullscreen=true;
+  f.id="frame"; f.allow="autoplay; fullscreen; gamepad; xr-spatial-tracking; microphone 'self' https://houawanych-pixel.github.io"; f.allowFullscreen=true;
   f.addEventListener("load",()=>$("#ploading").classList.add("done"));
   f.src=g.url; $(".pstage").prepend(f);
   paintSave();

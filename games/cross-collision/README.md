@@ -1,6 +1,3 @@
-# Cross Collision
+# Cross Collision has moved
 
-3-on-3 tag fighting game. Early build v2.1. Play it at `play/`.
-
-- `play/index.html` is the whole game, built from its own project. `play/music/` holds each fighter's two songs.
-- The 23 newest fighters use coloured stand-in models until their own are made.
+Since December 30, 2026 it lives in https://github.com/houawanych-pixel/hova-matrix-3 in `cross-collision/`. Push updates there. GameTapGo opens it from there, and the pages here only send old links on.
