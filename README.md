@@ -14,4 +14,4 @@ GameTapGo is the front door. The games live on the Hova Matrix sites on GitHub P
 - hova-matrix-3: Rage Impact, Global Mecha Strike, Cross Collision, Chanobi, AI Race. Moved from here on December 30, 2026; the old addresses send people on.
 - hova-matrix-4: empty, for new games.
 - `games/future-warfront/` is still here: web export of https://github.com/houawanych-pixel/future-warfront. Don't edit it here, run `web/publish.sh <this repo>` in that project.
-- `aurora/`: the shared helper (v1.8), used by Future Warfront here. In the GameTapGo player she is only the guide.
+- `aurora/`: the shared helper (v1.9), used by Future Warfront here. In the GameTapGo player she is only the guide.
