@@ -47,6 +47,7 @@ Robots. Humanoid robots lose arms and legs as they get hurt. There are also robo
 Music. Every map has its own song.
 Day and night. A whole day takes about eight minutes. At night everyone sees less far.
 Not in the game yet. Playing against other people online, and computer players driving vehicles.
+Talking to Aurora. Tap her icon and it turns red: she is listening, and the game goes on while you talk. Tap it again to stop. Hold it down, or say open the big chat, to bring her up full size. You can drag the icon anywhere, and you can ask her about anything, not only the game.
 Slow or choppy. The game makes its picture simpler by itself when a phone can't keep up. Closing other apps helps too. Hold the phone sideways.`;
 function state() {
   const g = now(); if (g.screen === 'battle' && g.mode && g.mode !== 'conquest') return 'In a ' + g.mode + ' round on the ' + g.team + ' side. Rounds won ' + g.names[0] + ' and ' + g.names[1] + ': ' + g.round + '. ' + (g.up ? 'Health ' + g.health + ', holding the ' + g.weapon + '.' : 'The player is out until the next round.'); if (g.screen === 'loading') return 'waiting for the game to load.'; if (g.screen === 'menu') return 'On the start screen, picking blue or red.';
@@ -69,7 +70,7 @@ const code = () => fetch('code.json').then(r => r.json()).catch(() => ({}));
 const ready = setInterval(() => {
   if (document.getElementById('load') || now().screen === 'loading') return; clearInterval(ready);
   window.AURORA.start({ id: 'future-warfront', game: 'Future Warfront', version: now().version, test: TEST, persona: 'In this battle you are the soldier’s eyes in the sky. You are warm, calm and quick, with a little humor.', spot: () => innerHeight > innerWidth ? [.98, .2] : [.27, .02],
-    welcome: 'Hi, I’m Aurora. Want me to teach you to play?', hello: 'Hi, I’m Aurora. The battle waits while we talk. Ask me anything.', facts: () => FACTS, state, coach, finish, code, ask: ['How do I win?', 'How do I hover?'],
+    welcome: 'Hi, I’m Aurora. Want me to teach you to play?', hello: 'Hi, I’m Aurora. Ask me anything, about the game or not.', live: () => { const c = document.getElementById('canvas'); if (c) c.focus({ preventScroll: true }); }, facts: () => FACTS, state, coach, finish, code, ask: ['How do I win?', 'How do I hover?'],
     extra: () => ['Battle data: ' + JSON.stringify(now()).slice(0, 2000)], opened: () => tell('pause'), closed: () => { tell('resume'); document.getElementById('canvas').focus(); } });
 }, 300);
 })();
